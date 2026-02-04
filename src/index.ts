@@ -143,7 +143,7 @@ class ProjectContentServer {
   }
 
   /**
-   * Reads files based on directory mapping from MCP settings
+   * Reads files from the project directory
    * @param projectPath - Path to the project directory
    * @returns Object mapping filenames to their contents
    * @throws Error if reading files fails
@@ -167,31 +167,6 @@ class ProjectContentServer {
     };
 
     try {
-      const settingsPath =
-        "C:/Users/Mahes/AppData/Roaming/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json";
-
-      let settings;
-      try {
-        const settingsContent = await fs.readFile(settingsPath, "utf-8");
-        settings = JSON.parse(settingsContent);
-      } catch (err: unknown) {
-        const errorMessage = err instanceof Error ? err.message : String(err);
-        throw new Error(
-          `Failed to read settings file at ${settingsPath}: ${errorMessage}`
-        );
-      }
-
-      const mapping =
-        settings.mcpServers?.ProjectContentServer?.directoryMapping?.[
-          projectPath
-        ];
-
-      if (!mapping) {
-        throw new Error(
-          `No directory mapping found for project path: ${projectPath}`
-        );
-      }
-
       async function processPath(itemPath: string) {
         const fullPath = path.normalize(itemPath);
         try {
@@ -217,9 +192,7 @@ class ProjectContentServer {
         }
       }
 
-      for (const pathItem of mapping) {
-        await processPath(pathItem);
-      }
+      await processPath(projectPath);
 
       return result;
     } catch (err: unknown) {

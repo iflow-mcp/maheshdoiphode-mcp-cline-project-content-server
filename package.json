@@ -1,11 +1,10 @@
 {
-  "name": "ProjectContentServer",
+  "name": "@iflow-mcp/maheshdoiphode_ProjectContentServer",
   "version": "0.1.0",
   "description": "provides all the relevant files of the project",
-  "private": true,
   "type": "module",
   "bin": {
-    "ProjectContentServer": "./build/index.js"
+    "iflow-mcp-maheshdoiphode-projectcontentserver": "./build/index.js"
   },
   "files": [
     "build"
